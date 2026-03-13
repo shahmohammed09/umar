@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hzt Umar Islamia Madrasa</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --green:      #1a7a44;
+  --green-mid:  #22a05a;
+  --green-light:#e8f7ee;
+  --green-soft: #f0faf4;
+  --gold:       #c9840a;
+  --gold-light: #f5c842;
+  --gold-soft:  #fff8e6;
+  --bg:         #f7f9f6;
+  --white:      #ffffff;
+  --card:       #ffffff;
+  --text:       #1a2e22;
+  --text-mid:   #3a5244;
+  --muted:      #7a9488;
+  --border:     #d4e8dc;
+  --shadow:     0 4px 24px rgba(26,122,68,0.10);
+  --shadow-lg:  0 12px 40px rgba(26,122,68,0.15);
+  --r:          18px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:#eef5f0;}
+::-webkit-scrollbar-thumb{background:var(--green-mid);border-radius:3px;}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:300;height:68px;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 2rem;
+  box-shadow:0 2px 16px rgba(26,122,68,0.08);
+}
+.logo{display:flex;align-items:center;gap:13px;}
+.logo-ring{
+  width:44px;height:44px;border-radius:50%;
+  background:conic-gradient(var(--green),var(--gold-light),var(--green),var(--gold-light),var(--green));
+  display:flex;align-items:center;justify-content:center;
+  animation:spin 12s linear infinite;flex-shrink:0;
+}
+.logo-inner{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--white);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Amiri',serif;font-size:17px;color:var(--green);font-weight:700;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.logo-text h1{font-size:1rem;font-weight:800;color:var(--green);line-height:1.2;}
+.logo-text p{font-size:0.62rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-top:1px;font-weight:600;}
+.btn-admin{
+  background:linear-gradient(135deg,var(--green),var(--green-mid));
+  color:#fff;border:none;padding:9px 22px;border-radius:24px;
+  font-family:'Jost',sans-serif;font-size:0.82rem;font-weight:700;
+  cursor:pointer;transition:all 0.3s;
+  box-shadow:0 4px 16px rgba(26,122,68,0.3);
+}
+.btn-admin:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(26,122,68,0.4);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 55%,#2ec573 100%);
+  min-height:380px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 1.5rem 5rem;overflow:hidden;
+}
+/* Animated geometric pattern overlay */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(circle at 15% 25%,rgba(255,255,255,0.08) 0%,transparent 40%),
+    radial-gradient(circle at 85% 75%,rgba(255,255,255,0.06) 0%,transparent 40%),
+    repeating-linear-gradient(45deg,transparent,transparent 30px,rgba(255,255,255,0.025) 30px,rgba(255,255,255,0.025) 31px);
+  animation:heropulse 7s ease-in-out infinite alternate;
+}
+@keyframes heropulse{0%{opacity:0.7;}100%{opacity:1;}}
+
+.orb{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,0.15),transparent 70%);
+  animation:floatorb linear infinite;
+}
+@keyframes floatorb{
+  0%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-35px) scale(1.05);}
+  100%{transform:translateY(0) scale(1);}
+}
+
+.hero-content{position:relative;z-index:2;}
+.hero-arabic{
+  font-family:'Amiri',serif;font-size:2.5rem;color:#fff;
+  direction:rtl;margin-bottom:0.5rem;
+  text-shadow:0 2px 20px rgba(0,0,0,0.2);
+  animation:fadeDown 0.9s ease both;
+}
+.hero h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.3rem;font-weight:700;color:#fff;
+  line-height:1.25;margin-bottom:0.5rem;
+  animation:fadeDown 0.9s 0.12s ease both;
+}
+.hero h2 em{color:var(--gold-light);font-style:italic;}
+.hero p{font-size:0.92rem;color:rgba(255,255,255,0.82);animation:fadeDown 0.9s 0.24s ease both;}
+.hero-line{
+  width:80px;height:2px;margin:1.2rem auto 0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);
+  animation:fadeDown 0.9s 0.36s ease both;
+}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-18px);}to{opacity:1;transform:translateY(0);}}
+
+/* Floating particles on hero */
+.particle{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:rgba(255,255,255,0.4);pointer-events:none;
+  animation:particle-float linear infinite;
+}
+@keyframes particle-float{
+  0%{transform:translateY(100%) translateX(0);opacity:0;}
+  10%{opacity:1;}
+  90%{opacity:0.5;}
+  100%{transform:translateY(-200%) translateX(20px);opacity:0;}
+}
+
+/* ── ADMIN BAR ── */
+#admin-bar{
+  display:none;position:sticky;top:68px;z-index:290;
+  background:var(--green);
+  border-bottom:2px solid rgba(255,255,255,0.15);
+  padding:0.9rem 2rem;
+}
+#admin-bar.open{display:block;}
+.ab-inner{max-width:1100px;margin:0 auto;}
+.ab-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.8rem;}
+.ab-head span{font-size:0.9rem;font-weight:700;color:#fff;}
+.btn-logout{
+  background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);
+  color:#fff;padding:5px 16px;border-radius:14px;
+  font-family:'Jost',sans-serif;font-size:0.78rem;cursor:pointer;transition:all 0.2s;
+}
+.btn-logout:hover{background:rgba(255,255,255,0.25);}
+.up-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;align-items:end;}
+.up-form input,.up-form select,.up-form textarea{
+  padding:9px 13px;background:rgba(255,255,255,0.95);
+  border:1.5px solid rgba(255,255,255,0.4);border-radius:10px;
+  font-family:'Jost',sans-serif;font-size:0.82rem;color:var(--text);outline:none;width:100%;
+  transition:border-color 0.2s;
+}
+.up-form input:focus,.up-form select:focus,.up-form textarea:focus{border-color:var(--gold-light);}
+.up-form textarea{resize:none;height:38px;}
+.file-lbl{
+  background:rgba(255,255,255,0.15);border:1.5px dashed rgba(255,255,255,0.5);
+  border-radius:10px;padding:9px 13px;font-size:0.78rem;color:#fff;cursor:pointer;
+  display:flex;align-items:center;gap:6px;transition:all 0.2s;
+  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+}
+.file-lbl:hover{background:rgba(255,255,255,0.25);}
+.btn-up{
+  background:var(--gold-light);color:var(--text);border:none;
+  padding:10px 22px;border-radius:10px;
+  font-family:'Jost',sans-serif;font-size:0.85rem;font-weight:800;
+  cursor:pointer;white-space:nowrap;transition:all 0.3s;
+  box-shadow:0 4px 16px rgba(245,200,66,0.4);
+}
+.btn-up:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(245,200,66,0.5);}
+
+/* ── PAGE ── */
+.page{max-width:1100px;margin:0 auto;padding:2.5rem 1.5rem 5rem;position:relative;z-index:1;}
+
+/* ── DAY SECTION ── */
+.day-section{
+  margin-bottom:2.8rem;
+  opacity:0;transform:translateY(36px);
+  transition:opacity 0.65s ease,transform 0.65s ease;
+}
+.day-section.visible{opacity:1;transform:translateY(0);}
+
+.day-header{display:flex;align-items:center;gap:14px;margin-bottom:1.1rem;flex-wrap:wrap;}
+.day-pill{
+  background:linear-gradient(135deg,var(--green),var(--green-mid));
+  color:#fff;font-size:0.75rem;font-weight:800;
+  padding:5px 18px;border-radius:20px;letter-spacing:1.5px;text-transform:uppercase;
+  box-shadow:0 4px 14px rgba(26,122,68,0.3);white-space:nowrap;
+}
+.day-topic-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:700;color:var(--text);
+}
+.day-date{font-size:0.75rem;color:var(--muted);margin-left:auto;}
+.day-rule{
+  height:2px;margin-bottom:1.2rem;border-radius:2px;
+  background:linear-gradient(90deg,var(--green) 0%,var(--green-light) 60%,transparent 100%);
+}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;}
+@media(max-width:660px){.pair{grid-template-columns:1fr;}}
+
+/* ── MEDIA CARD ── */
+.mcard{
+  background:var(--card);border-radius:var(--r);
+  border:1.5px solid var(--border);overflow:hidden;
+  position:relative;
+  transition:transform 0.35s cubic-bezier(.23,1,.32,1),box-shadow 0.35s ease,border-color 0.3s;
+  box-shadow:var(--shadow);
+}
+.mcard:hover{
+  transform:translateY(-7px) scale(1.01);
+  box-shadow:var(--shadow-lg);
+  border-color:var(--green-mid);
+}
+/* Shimmer top line */
+.shimmer-line{
+  position:absolute;top:0;left:0;right:0;height:2px;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--green-mid),var(--gold-light),var(--green-mid),transparent);
+  background-size:200% 100%;
+  opacity:0;transition:opacity 0.3s;
+  animation:shimmer 2.2s linear infinite;
+}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+.mcard:hover .shimmer-line{opacity:1;}
+
+/* Video thumb */
+.vthumb{
+  width:100%;aspect-ratio:16/9;background:#e0ede5;
+  position:relative;overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+}
+.vthumb video{width:100%;height:100%;object-fit:cover;pointer-events:none;}
+.vno-file{
+  width:100%;height:100%;
+  background:linear-gradient(135deg,var(--green-light),#d0eedd);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+}
+.vno-file span{font-size:2.6rem;}
+.vno-file p{font-size:0.75rem;color:var(--muted);font-weight:600;}
+.play-wrap{
+  position:absolute;inset:0;
+  background:rgba(26,122,68,0.18);
+  display:flex;align-items:center;justify-content:center;
+  transition:background 0.3s;
+}
+.vthumb:hover .play-wrap{background:rgba(26,122,68,0.28);}
+.play-circle{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,0.9);
+  border:2.5px solid var(--green);
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  transition:all 0.3s cubic-bezier(.23,1,.32,1);
+  box-shadow:0 6px 24px rgba(26,122,68,0.3);
+  color:var(--green);
+}
+.vthumb:hover .play-circle{transform:scale(1.15);background:var(--green);color:#fff;box-shadow:0 10px 32px rgba(26,122,68,0.45);}
+
+/* Audio visual */
+.audio-vis{
+  position:relative;overflow:hidden;
+  padding:1.5rem 1.3rem 1.2rem;
+  background:linear-gradient(135deg,var(--green-light) 0%,#d6f0e2 100%);
+  min-height:108px;
+}
+.audio-vis::before{
+  content:'';position:absolute;
+  width:130px;height:130px;border-radius:50%;
+  top:-35px;right:-25px;
+  background:radial-gradient(circle,rgba(26,122,68,0.12),transparent 70%);
+  animation:pulseorb 3.5s ease-in-out infinite;
+}
+.audio-vis::after{
+  content:'';position:absolute;
+  width:80px;height:80px;border-radius:50%;
+  bottom:-20px;left:10px;
+  background:radial-gradient(circle,rgba(245,200,66,0.18),transparent 70%);
+  animation:pulseorb 3.5s ease-in-out infinite 1.5s;
+}
+@keyframes pulseorb{0%,100%{transform:scale(1);opacity:0.8;}50%{transform:scale(1.3);opacity:1;}}
+.audio-row{display:flex;align-items:center;gap:14px;position:relative;z-index:1;}
+.audio-icon{
+  width:52px;height:52px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--green),var(--green-mid));
+  display:flex;align-items:center;justify-content:center;font-size:1.4rem;
+  box-shadow:0 4px 16px rgba(26,122,68,0.3);
+}
+.audio-info h4{font-size:0.9rem;font-weight:700;color:var(--text);line-height:1.3;}
+.audio-info p{font-size:0.72rem;color:var(--green);margin-top:2px;font-weight:600;}
+
+/* EQ Bars */
+.eq{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:10px;}
+.eq b{
+  display:block;width:4px;
+  background:linear-gradient(to top,var(--green),var(--green-mid));
+  border-radius:2px;
+  animation:eqbar 1s ease-in-out infinite;
+}
+.eq.stopped b{animation:none !important;height:3px !important;background:var(--border);}
+.eq b:nth-child(1) {height:6px; animation-delay:0s;    animation-duration:0.90s;}
+.eq b:nth-child(2) {height:14px;animation-delay:0.10s; animation-duration:1.10s;}
+.eq b:nth-child(3) {height:10px;animation-delay:0.20s; animation-duration:0.80s;}
+.eq b:nth-child(4) {height:20px;animation-delay:0.05s; animation-duration:1.30s;}
+.eq b:nth-child(5) {height:8px; animation-delay:0.30s; animation-duration:0.95s;}
+.eq b:nth-child(6) {height:16px;animation-delay:0.15s; animation-duration:1.15s;}
+.eq b:nth-child(7) {height:12px;animation-delay:0.25s; animation-duration:1.05s;}
+.eq b:nth-child(8) {height:6px; animation-delay:0.35s; animation-duration:0.85s;}
+.eq b:nth-child(9) {height:18px;animation-delay:0.12s; animation-duration:1.20s;}
+.eq b:nth-child(10){height:9px; animation-delay:0.42s; animation-duration:0.75s;}
+@keyframes eqbar{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.22);}}
+
+/* Card body */
+.cbody{padding:1rem 1.2rem 1.1rem;}
+.cpills{display:flex;align-items:center;gap:7px;margin-bottom:8px;flex-wrap:wrap;}
+.cpill{font-size:0.65rem;font-weight:700;padding:3px 11px;border-radius:10px;letter-spacing:0.5px;text-transform:uppercase;}
+.cp-video{background:#e6f7ee;color:#1a7a44;border:1px solid #b6e8cc;}
+.cp-audio{background:#e8f0ff;color:#2255cc;border:1px solid #c0d0f8;}
+.cp-topic{background:var(--gold-soft);color:var(--gold);border:1px solid #f5d98a;}
+.ctitle{font-size:0.95rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.4;}
+.cdesc{font-size:0.78rem;color:var(--muted);line-height:1.65;}
+.caudio{margin-top:12px;}
+.caudio audio{width:100%;height:36px;outline:none;border-radius:8px;}
+.no-audio{
+  background:var(--green-soft);border-radius:8px;
+  padding:9px 14px;font-size:0.75rem;color:var(--muted);
+  text-align:center;border:1px dashed var(--border);margin-top:12px;
+}
+.del-btn{
+  margin-left:auto;background:#fff0f0;border:1px solid #ffcccc;
+  color:#cc3333;padding:2px 10px;border-radius:8px;
+  font-family:'Jost',sans-serif;font-size:0.68rem;font-weight:700;cursor:pointer;transition:all 0.2s;
+}
+.del-btn:hover{background:#ffe0e0;color:#aa0000;}
+
+/* Empty slot */
+.eslot{
+  border:2px dashed var(--border);border-radius:var(--r);
+  background:var(--green-soft);
+  display:flex;align-items:center;justify-content:center;min-height:240px;
+}
+.eslot-inner{text-align:center;color:var(--muted);padding:2rem;}
+.eslot-inner span{font-size:2.2rem;display:block;margin-bottom:8px;opacity:0.5;}
+.eslot-inner p{font-size:0.78rem;font-weight:600;}
+
+/* Empty page */
+.empty-page{text-align:center;padding:5rem 1rem;color:var(--muted);animation:fadeUp 0.8s ease both;}
+.empty-page .big{font-size:4rem;margin-bottom:1rem;}
+.empty-page h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--text);margin-bottom:0.5rem;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── VIDEO MODAL ── */
+.vmodal{display:none;position:fixed;inset:0;z-index:800;align-items:center;justify-content:center;padding:1rem;}
+.vmodal.open{display:flex;background:rgba(10,30,16,0.82);backdrop-filter:blur(8px);animation:fadein 0.3s ease;}
+@keyframes fadein{from{opacity:0;}to{opacity:1;}}
+.vmod-box{
+  background:var(--white);border-radius:20px;width:100%;max-width:860px;overflow:hidden;
+  position:relative;box-shadow:0 30px 80px rgba(0,0,0,0.35),0 0 0 1.5px var(--border);
+  animation:popIn 0.35s cubic-bezier(.23,1,.32,1);
+}
+@keyframes popIn{from{transform:scale(0.88);opacity:0;}to{transform:scale(1);opacity:1;}}
+.vmod-box video{width:100%;display:block;max-height:76vh;background:#111;}
+.vmod-close{
+  position:absolute;top:12px;right:14px;z-index:10;width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,0.9);border:1.5px solid var(--border);
+  color:var(--text);cursor:pointer;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+  box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+.vmod-close:hover{background:var(--green);color:#fff;transform:scale(1.1);}
+.vmod-info{padding:1rem 1.4rem;border-top:1.5px solid var(--border);}
+.vmod-info h3{font-size:1rem;font-weight:700;color:var(--text);}
+.vmod-info p{font-size:0.78rem;color:var(--muted);margin-top:3px;}
+
+/* ── LOGIN MODAL ── */
+.lmodal{display:none;position:fixed;inset:0;z-index:600;background:rgba(10,30,16,0.6);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1rem;}
+.lmodal.open{display:flex;animation:fadein 0.25s ease;}
+.lbox{
+  background:var(--white);border-radius:24px;padding:2.4rem 2rem;width:100%;max-width:390px;
+  text-align:center;border:1.5px solid var(--border);
+  box-shadow:0 24px 70px rgba(26,122,68,0.2);
+  animation:popIn 0.35s cubic-bezier(.23,1,.32,1);
+}
+.lbox-icon{width:64px;height:64px;border-radius:50%;margin:0 auto 1.2rem;background:var(--green-light);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.6rem;}
+.lbox h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--green);margin-bottom:4px;}
+.lbox p{font-size:0.82rem;color:var(--muted);margin-bottom:1.5rem;}
+.linp{width:100%;padding:11px 16px;background:var(--green-soft);border:1.5px solid var(--border);border-radius:12px;font-family:'Jost',sans-serif;font-size:0.9rem;color:var(--text);outline:none;margin-bottom:10px;transition:border-color 0.2s;}
+.linp:focus{border-color:var(--green);}
+.lerr{font-size:0.78rem;color:#cc3333;margin-bottom:8px;display:none;background:#fff0f0;padding:6px 12px;border-radius:8px;}
+.lbtn{width:100%;padding:12px;border:none;border-radius:13px;background:linear-gradient(135deg,var(--green),var(--green-mid));color:#fff;font-family:'Jost',sans-serif;font-size:0.95rem;font-weight:800;cursor:pointer;margin-top:4px;transition:all 0.3s;box-shadow:0 6px 20px rgba(26,122,68,0.35);}
+.lbtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(26,122,68,0.45);}
+.lcancel{background:none;border:none;color:var(--muted);font-family:'Jost',sans-serif;font-size:0.82rem;cursor:pointer;margin-top:12px;display:block;width:100%;transition:color 0.2s;}
+.lcancel:hover{color:var(--green);}
+
+/* ── FOOTER ── */
+footer{
+  background:linear-gradient(135deg,var(--green) 0%,var(--green-mid) 100%);
+  padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden;
+}
+footer::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(255,255,255,0.025) 28px,rgba(255,255,255,0.025) 30px);
+}
+.footer-inner{position:relative;z-index:1;}
+.footer-arabic{font-family:'Amiri',serif;font-size:1.3rem;color:rgba(255,255,255,0.7);direction:rtl;margin-bottom:1.4rem;}
+.wa-btn{
+  display:inline-flex;align-items:center;gap:12px;
+  background:#fff;color:var(--green);text-decoration:none;
+  padding:13px 30px;border-radius:50px;
+  font-family:'Jost',sans-serif;font-size:0.92rem;font-weight:800;
+  box-shadow:0 6px 28px rgba(0,0,0,0.2);
+  transition:all 0.35s cubic-bezier(.23,1,.32,1);
+  margin-bottom:1.8rem;position:relative;overflow:hidden;
+}
+.wa-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(37,211,102,0.08),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.wa-btn:hover{transform:translateY(-4px) scale(1.04);box-shadow:0 14px 40px rgba(0,0,0,0.3);}
+.wa-btn:hover::before{opacity:1;}
+.wa-icon{font-size:1.5rem;animation:wapulse 2.2s ease-in-out infinite;flex-shrink:0;}
+@keyframes wapulse{0%,100%{transform:scale(1);}50%{transform:scale(1.2);}}
+.wa-text strong{display:block;font-size:0.92rem;}
+.wa-text span{display:block;font-size:0.7rem;font-weight:500;color:var(--muted);margin-top:1px;}
+.footer-sep{width:50px;height:1.5px;background:rgba(255,255,255,0.25);margin:0 auto 1.2rem;border-radius:2px;}
+.footer-copy{font-size:0.78rem;color:rgba(255,255,255,0.7);}
+.footer-copy strong{color:#fff;}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:1.8rem;right:1.8rem;z-index:999;
+  background:var(--green);color:#fff;
+  padding:11px 22px;border-radius:14px;font-size:0.85rem;font-weight:600;
+  box-shadow:0 8px 28px rgba(26,122,68,0.4);
+  transform:translateY(80px);opacity:0;transition:all 0.4s cubic-bezier(.23,1,.32,1);pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">
+    <div class="logo-ring"><div class="logo-inner">ع</div></div>
+    <div class="logo-text">
+      <h1>Hzt Umar Islamia Madrasa</h1>
+      <p>Quran Learning Page</p>
+    </div>
+  </div>
+  <button class="btn-admin" id="hbtn" onclick="hbtnClick()">🔐 Admin Login</button>
+</header>
+
+<!-- ADMIN BAR -->
+<div id="admin-bar">
+  <div class="ab-inner">
+    <div class="ab-head">
+      <span>✦ Upload New Content</span>
+      <button class="btn-logout" onclick="logout()">Logout</button>
+    </div>
+    <div class="up-form">
+      <input type="text" id="up-day"   placeholder="Day  e.g. Day 4"/>
+      <input type="text" id="up-topic" placeholder="Topic  e.g. Surah Al-Baqarah"/>
+      <select id="up-type">
+        <option value="video">🎥 Video</option>
+        <option value="audio">🔊 Audio</option>
+      </select>
+      <input type="text"  id="up-title" placeholder="Content title"/>
+      <textarea id="up-desc" placeholder="Short description"></textarea>
+      <label class="file-lbl" onclick="document.getElementById('upfile').click()">
+        <span id="fname">📁 Choose file</span>
+        <input type="file" id="upfile" accept="video/*,audio/*" style="display:none" onchange="onFile(this)"/>
+      </label>
+      <button class="btn-up" onclick="doUpload()">⬆ Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="orb" style="width:220px;height:220px;top:5%;left:3%;animation-duration:11s;"></div>
+  <div class="orb" style="width:150px;height:150px;top:15%;right:6%;animation-duration:9s;animation-delay:2s;"></div>
+  <div class="orb" style="width:100px;height:100px;bottom:8%;left:18%;animation-duration:14s;animation-delay:3s;"></div>
+  <div class="particle" style="left:10%;animation-duration:6s;animation-delay:0s;width:5px;height:5px;"></div>
+  <div class="particle" style="left:25%;animation-duration:8s;animation-delay:1s;width:4px;height:4px;"></div>
+  <div class="particle" style="left:50%;animation-duration:7s;animation-delay:2s;width:6px;height:6px;"></div>
+  <div class="particle" style="left:70%;animation-duration:9s;animation-delay:0.5s;width:4px;height:4px;"></div>
+  <div class="particle" style="left:88%;animation-duration:6.5s;animation-delay:1.5s;width:5px;height:5px;"></div>
+  <div class="hero-content">
+    <div class="hero-arabic">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <h2>Tafseer &amp; Tajweed<br><em></em></h2>
+    <p>Watch videos · Listen to audios · Learn the Holy Quran</p>
+    <div class="hero-line"></div>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<div class="page" id="main-page"></div>
+
+<!-- VIDEO MODAL -->
+<div class="vmodal" id="vmodal" onclick="closeVid(event)">
+  <div class="vmod-box">
+    <button class="vmod-close" onclick="closeVidBtn()">✕</button>
+    <video id="mvid" controls></video>
+    <div class="vmod-info">
+      <h3 id="mvid-title"></h3>
+      <p id="mvid-sub"></p>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="lmodal" id="lmodal">
+  <div class="lbox">
+    <div class="lbox-icon">🔐</div>
+    <h2>Admin Login</h2>
+    <p>Only administrators can upload content</p>
+    <div class="lerr" id="lerr">Incorrect username or password</div>
+    <input class="linp" type="text"     id="lu" placeholder="Username"/>
+    <input class="linp" type="password" id="lp" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="lbtn" onclick="doLogin()">Login →</button>
+    <button class="lcancel" onclick="closeLModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-arabic">جَزَاكَ اللَّهُ خَيْرًا</div>
+    <a class="wa-btn" href=" https://chat.whatsapp.com/HNkSOiAr6LoKKt6SZ6gjLI?mode=gi_t" target="_blank" rel="noopener">
+      <span class="wa-icon">💬</span>
+      <span class="wa-text">
+        <strong>Join Our WhatsApp Group</strong>
+        <span>Connect with us &amp; stay updated</span>
+      </span>
+    </a>
+    <div class="footer-sep"></div>
+    <div class="footer-copy"><strong>Hzt Umar Islamia Madrasa</strong> — Spreading Quranic Knowledge 🕌</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_USER='admin', ADMIN_PASS='madrasa123';
+let isAdmin=false;
+let content=[
+  {id:1,day:'Day 1',topic:'Surah Al-Fatiha — Introduction',type:'video',title:'Tafseer: Surah Al-Fatiha Overview',desc:'Introduction to the opening chapter — its meaning and importance in daily prayers.',file:'',date:'2025-01-01'},
+  {id:2,day:'Day 1',topic:'Surah Al-Fatiha — Introduction',type:'audio',title:'Tajweed Recitation: Al-Fatiha',desc:'Proper recitation with Tajweed rules explained step by step.',file:'',date:'2025-01-01'},
+  {id:3,day:'Day 2',topic:'Surah Al-Fatiha — Ayat 1 & 2',type:'video',title:'Tafseer: Bismillah & Alhamdulillah',desc:"Deep explanation of the first two Ayaat — beginning in Allah's name and praising Him.",file:'',date:'2025-01-02'},
+  {id:4,day:'Day 2',topic:'Surah Al-Fatiha — Ayat 1 & 2',type:'audio',title:'Recitation Practice: Ayat 1–2',desc:'Practice the first two Ayaat with correct pronunciation and beautiful melody.',file:'',date:'2025-01-02'},
+  {id:5,day:'Day 3',topic:'Surah Al-Fatiha — Ayat 3–5',type:'video',title:'Tafseer: Rahman, Rahim & Maalik',desc:"Explanation of Allah's attributes and the meaning of worshipping Him alone.",file:'',date:'2025-01-03'},
+  {id:6,day:'Day 3',topic:'Surah Al-Fatiha — Ayat 3–5',type:'audio',title:'Tajweed: Ayat 3, 4 & 5 Practice',desc:'Correct stops, elongations and breath marks in these three Ayaat.',file:'',date:'2025-01-03'},
+];
+let nid=7;
+
+function render(){
+  const pg=document.getElementById('main-page');
+  const days=[...new Map(content.map(c=>[c.day,c])).keys()];
+  if(!days.length){
+    pg.innerHTML=`<div class="empty-page"><div class="big">🕌</div><h3>No lessons uploaded yet</h3><p>Admin can upload videos and audios for each day</p></div>`;
+    return;
+  }
+  pg.innerHTML=days.map((day,di)=>{
+    const items=content.filter(c=>c.day===day);
+    const topic=items[0]?.topic||'';
+    const date=items[0]?.date||'';
+    const vid=items.find(c=>c.type==='video');
+    const aud=items.find(c=>c.type==='audio');
+    return `<div class="day-section" style="transition-delay:${di*0.07}s">
+      <div class="day-header">
+        <span class="day-pill">${esc(day)}</span>
+        <span class="day-topic-text">${esc(topic)}</span>
+        <span class="day-date">${date}</span>
+      </div>
+      <div class="day-rule"></div>
+      <div class="pair">
+        ${vid?vCard(vid):emptySlot('video')}
+        ${aud?aCard(aud):emptySlot('audio')}
+      </div>
+    </div>`;
+  }).join('');
+  observe();
+}
+
+function vCard(c){
+  const del=isAdmin?`<button class="del-btn" onclick="del(${c.id})">✕ Delete</button>`:'';
+  const thumb=c.file?`<video src="${esc(c.file)}" preload="metadata"></video>`:`<div class="vno-file"><span>🎥</span><p>No video yet</p></div>`;
+  const click=c.file?`openVid('${esc(c.file)}','${esc(c.title)}','${esc(c.day)}')`:`showToast('No video uploaded yet')`;
+  return `<div class="mcard"><div class="shimmer-line"></div>
+    <div class="vthumb" onclick="${click}">${thumb}<div class="play-wrap"><div class="play-circle">▶</div></div></div>
+    <div class="cbody">
+      <div class="cpills"><span class="cpill cp-video">Video</span><span class="cpill cp-topic">Tafseer</span>${del}</div>
+      <div class="ctitle">${esc(c.title)}</div>
+      <div class="cdesc">${esc(c.desc)}</div>
+    </div>
+  </div>`;
+}
+
+function aCard(c){
+  const del=isAdmin?`<button class="del-btn" onclick="del(${c.id})">✕ Delete</button>`:'';
+  const player=c.file
+    ?`<audio controls src="${esc(c.file)}" onplay="document.getElementById('eq${c.id}').classList.remove('stopped')" onpause="document.getElementById('eq${c.id}').classList.add('stopped')" onended="document.getElementById('eq${c.id}').classList.add('stopped')"></audio>`
+    :`<div class="no-audio">No audio uploaded yet</div>`;
+  return `<div class="mcard"><div class="shimmer-line"></div>
+    <div class="audio-vis">
+      <div class="audio-row">
+        <div class="audio-icon">🔊</div>
+        <div class="audio-info">
+          <h4>${esc(c.title)}</h4><p>Tajweed Audio Lesson</p>
+          <div class="eq stopped" id="eq${c.id}"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+        </div>
+      </div>
+    </div>
+    <div class="cbody">
+      <div class="cpills"><span class="cpill cp-audio">Audio</span><span class="cpill cp-topic">Tajweed</span>${del}</div>
+      <div class="ctitle">${esc(c.title)}</div>
+      <div class="cdesc">${esc(c.desc)}</div>
+      <div class="caudio">${player}</div>
+    </div>
+  </div>`;
+}
+
+function emptySlot(t){
+  return `<div class="eslot"><div class="eslot-inner"><span>${t==='video'?'🎥':'🔊'}</span><p>No ${t} for this day</p></div></div>`;
+}
+
+function observe(){
+  const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.day-section').forEach(el=>io.observe(el));
+}
+
+function hbtnClick(){if(isAdmin){logout();return;}document.getElementById('lmodal').classList.add('open');setTimeout(()=>document.getElementById('lu').focus(),100);}
+function closeLModal(){document.getElementById('lmodal').classList.remove('open');document.getElementById('lerr').style.display='none';document.getElementById('lu').value='';document.getElementById('lp').value='';}
+function doLogin(){
+  const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){isAdmin=true;closeLModal();document.getElementById('admin-bar').classList.add('open');document.getElementById('hbtn').textContent='🚪 Logout';render();showToast('✦ Logged in as Admin');}
+  else{document.getElementById('lerr').style.display='block';}
+}
+function logout(){isAdmin=false;document.getElementById('admin-bar').classList.remove('open');document.getElementById('hbtn').textContent='🔐 Admin Login';render();showToast('Logged out');}
+function onFile(inp){document.getElementById('fname').textContent=inp.files[0]?'✅ '+inp.files[0].name:'📁 Choose file';}
+function doUpload(){
+  const day=document.getElementById('up-day').value.trim();
+  const topic=document.getElementById('up-topic').value.trim();
+  const type=document.getElementById('up-type').value;
+  const title=document.getElementById('up-title').value.trim();
+  const desc=document.getElementById('up-desc').value.trim();
+  const fe=document.getElementById('upfile');const f=fe.files[0];
+  if(!day){showToast('⚠ Enter a day label');return;}
+  if(!topic){showToast('⚠ Enter the topic');return;}
+  if(!title){showToast('⚠ Enter a title');return;}
+  if(!f){showToast('⚠ Choose a file');return;}
+  content.push({id:nid++,day,topic,type,title,desc,file:URL.createObjectURL(f),date:new Date().toISOString().split('T')[0]});
+  ['up-day','up-topic','up-title','up-desc'].forEach(id=>document.getElementById(id).value='');
+  fe.value='';document.getElementById('fname').textContent='📁 Choose file';
+  render();showToast('✦ Uploaded: '+title);
+}
+function del(id){if(!confirm('Delete this item?'))return;content=content.filter(c=>c.id!==id);render();showToast('Deleted');}
+function openVid(src,title,sub){document.getElementById('mvid').src=src;document.getElementById('mvid-title').textContent=title||'';document.getElementById('mvid-sub').textContent=sub||'';document.getElementById('vmodal').classList.add('open');}
+function closeVidBtn(){const v=document.getElementById('mvid');v.pause();v.src='';document.getElementById('vmodal').classList.remove('open');}
+function closeVid(e){if(e.target===document.getElementById('vmodal'))closeVidBtn();}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+
+render();
+</script>
+</body>
+</html>
